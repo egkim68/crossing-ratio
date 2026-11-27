@@ -13,7 +13,7 @@ The crossing ratio shows how much a difference in mean Likert scores between two
 - `scale_example.R`: crossing ratios for the five Big Five scale scores in the bfi data
 - `sampdist.R`: sampling distribution of the estimated crossing ratio (Table A2), from the simulation output
 - `PROTOCOL.md`: study protocol and hypotheses. The protocol and the hypothesis results (`hypotheses2.csv`) number the hypotheses H7 to H13, following the six hypotheses of an earlier pilot run. The paper numbers the same hypotheses H1 to H7 in the same order (H13a and H13b are H7a and H7b).
-- `results/`: placeholder. The scripts write their output (rates for every condition, hypothesis results, survey results, scale-score results, and the sampling distribution) to a folder `out2/`, which they create.
+- `results/`: the results reported in the paper: rates for every condition (single items and summed scales), hypothesis results (`hypotheses2.csv`), reading-rule outcomes, threshold sensitivity, survey results, scale-score results, and the sampling distribution. Rerunning the scripts writes the same files to a folder `out2/`, which they create.
 
 ## Use
 
