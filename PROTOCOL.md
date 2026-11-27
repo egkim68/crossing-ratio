@@ -1,5 +1,8 @@
 # Protocol: a crossing ratio for comparing two groups on a Likert item
 
+> Terminology note (added at revision, November 2026; the protocol text below is otherwise unchanged): a result is "flagged" when its bootstrap lower bound is below r0 = 2, which means only that robustness was not established. Where the protocol says "flagged as fragile," read "flagged"; a flag does not demonstrate fragility. Study 1 below is the earlier pilot run (H1 to H6); Study 2 is the analysis reported in the paper (H7 to H13, numbered H1 to H7 in the paper).
+
+
 Written 2026-11-01, before the confirmatory runs. Two exploratory sets of replications were run while the design was discussed (seed 2026; one ceiling cell and 300 replications of one symmetric cell). They showed that the sign of the latent mean difference is not a usable benchmark under a ceiling, which led to the benchmark below. The confirmatory runs use a new seed.
 
 ## Question

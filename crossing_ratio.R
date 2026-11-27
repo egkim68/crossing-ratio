@@ -8,18 +8,22 @@
 # Lower bound: nonparametric bootstrap within groups (respondents resampled with
 #   replacement, drawn as multinomial category counts); approximate one-sided 95% bound.
 # r0     : threshold for the flag (default 2)
+# categories : optional full set of possible answers (for example 1:5 or 5:30). Categories that
+#   nobody chose are kept with zero counts. If omitted, only the observed answers are used, which
+#   is safe unless a category inside the range was never chosen.
 #
 # Reading (from the accompanying paper):
 #   lower bound >= r0                        -> direction holds for interval ratios below r0
 #   point estimate < r0 and both groups >= 300 -> potentially sensitive to unequal intervals
 #   otherwise                                -> undecided
 
-crossing_ratio <- function(y, group, B = 999, r0 = 2, seed = NULL) {
+crossing_ratio <- function(y, group, B = 999, r0 = 2, seed = NULL, categories = NULL) {
   ok <- !is.na(y) & !is.na(group)
   y <- y[ok]; group <- factor(group[ok])
   if (nlevels(group) != 2) stop("group needs exactly two levels")
-  lev <- sort(unique(y)); K <- length(lev)
-  if (K < 3) stop("y needs at least three observed categories")
+  lev <- if (is.null(categories)) sort(unique(y)) else sort(unique(categories)); K <- length(lev)
+  if (any(!y %in% lev)) stop("some answers are not in 'categories'")
+  if (K < 3) stop("y needs at least three categories")
   yi <- match(y, lev)
   ca <- tabulate(yi[group == levels(group)[1]], K)
   cb <- tabulate(yi[group == levels(group)[2]], K)
